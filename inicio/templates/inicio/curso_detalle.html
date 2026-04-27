@@ -1,0 +1,21 @@
+{% extends "inicio/base.html" %}
+
+{% block titulo %}{{ curso.nombre }} - Aura Tech{% endblock %}
+
+{% block contenido %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h1>{{ curso.nombre }}</h1>
+            <p><strong>Descripción:</strong> {{ curso.descripcion }}</p>
+            <p><strong>Costo:</strong> ${{ curso.costo }}</p>
+            <p><strong>Instructor:</strong> {{ curso.instructor }}</p>
+            <p><strong>Modalidad:</strong> {% if curso.es_presencial %}Presencial{% else %}En línea{% endif %}</p>
+            {% if curso.imagen %}
+                <img src="{{ curso.imagen.url }}" alt="{{ curso.nombre }}" class="img-fluid mb-3">
+            {% endif %}
+        </div>
+    </div>
+    <a href="{% url 'inicio' %}" class="btn btn-secondary">Volver a Cursos</a>
+</div>
+{% endblock %}

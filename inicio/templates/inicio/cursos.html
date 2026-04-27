@@ -1,0 +1,22 @@
+{% extends 'inicio/base.html' %}
+
+{% block titulo %}Nuestros Cursos | Aura Tech{% endblock %}
+
+{% block contenido %}
+    <h2 class="text-center mb-4">Explora nuestros cursos</h2>
+    <div class="row">
+        {% for curso in cursos %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ curso.nombre }}</h5>
+                        <p class="card-text">{{ curso.descripcion|truncatewords:20 }}</p>
+                        <a href="{% url 'curso_detalle' curso.id %}" class="btn btn-primary" style="background-color: var(--acentuado); border: none;">Ver más detalles</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-center">No hay cursos disponibles por el momento.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

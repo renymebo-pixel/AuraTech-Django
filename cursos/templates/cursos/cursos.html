@@ -1,0 +1,66 @@
+{% extends 'inicio/base.html' %}
+{% load static %}
+
+{% block title %} Nuestros Cursos - Aura Tech {% endblock %}
+
+{% block imagen %}
+    <div class="container text-center py-5">
+        <img src="{% static 'inicio/img/Aura Tech.png' %}" alt="Logo Aura Tech" style="max-width: 120px;" class="mb-3">
+        <h2 class="fw-bold">Nuestros Cursos Disponibles</h2>
+        <p class="text-muted">Explora nuestra selección de Cursos Intensivos.</p>
+        <hr style="width: 50px; margin: 20px auto; border: 2px solid #3498db;">
+    </div>
+{% endblock %}
+
+{% block contenido %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for curso in cursos %}
+        <div class="col">
+    <div class="card h-100 border-0 shadow-sm" style="border-radius: 15px; overflow: hidden; transition: transform 0.3s;">
+        
+        {% if curso.imagen %}
+            <img src="{{ curso.imagen.url }}" class="card-img-top" alt="{{ curso.nombre }}" style="height: 200px; object-fit: cover;">
+        {% else %}
+            <div style="height: 200px; background: #e9ecef; display: flex; align-items: center; justify-content: center;">
+                <span class="text-muted">Sin imagen promocional</span>
+            </div>
+        {% endif %}
+
+        <div class="card-body p-4 d-flex flex-column">
+            <h5 class="card-title fw-bold text-primary text-uppercase small mb-2">Curso</h5>
+            <h3 class="card-title h5 fw-bold mb-3">{{ curso.nombre }}</h3>
+            
+            <p class="card-text text-secondary mb-4">
+                {{ curso.descripcion|truncatechars:90 }}
+            </p>
+            
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+                <div>
+                    <p class="m-0 small text-muted">Costo</p>
+                    <span class="fw-bold fs-5" style="color: #2ecc71;">${{ curso.costo }}</span>
+                </div>
+                <div class="text-end">
+                    <p class="m-0 small text-muted">Instructor</p>
+                    <span class="small fw-bold">{{ curso.instructor }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-footer bg-transparent border-0 p-4 pt-0">
+            <a href="{% url 'curso_detalle' curso.id %}" class="btn w-100 fw-bold shadow-sm" style="border-radius: 10px; background-color: #3498db; color: white;">
+                Ver más detalles
+            </a>
+        </div>
+    </div>
+</div>
+        {% endfor %}
+    </div>
+
+    <style>
+        /* Efecto hover para las tarjetas */
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+        }
+    </style>
+{% endblock %}

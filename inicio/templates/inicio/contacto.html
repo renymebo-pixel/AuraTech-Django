@@ -1,0 +1,33 @@
+{% extends "inicio/base.html" %}
+
+{% block titulo %}Contacto - Aura Tech{% endblock %}
+
+{% block contenido %}
+<div class="container mt-5">
+    <h2>Contáctanos</h2>
+    <p>Ingresa tus dudas o comentarios.</p>
+
+    {% if success %}
+        <div class="alert alert-success" role="alert">
+            Gracias por tu mensaje. Lo recibimos correctamente.
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="usuario" class="form-label">Nombre:</label>
+            <input type="text" name="usuario" class="form-control" id="usuario" required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email (opcional):</label>
+            <input type="email" name="email" class="form-control" id="email">
+        </div>
+        <div class="mb-3">
+            <label for="mensaje" class="form-label">Mensaje:</label>
+            <textarea name="mensaje" class="form-control" id="mensaje" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar</button>
+    </form>
+</div>
+{% endblock %}
